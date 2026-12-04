@@ -28,6 +28,11 @@ app.get("/", (req, res) => {
     res.send("Hello World from PH..");
 });
 
+app.post("/products", async (req, res) => {
+    const data = req.body;
+    const result = await users.insertOne(data);
+    res.send(result);
+});
 
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`);
