@@ -220,11 +220,7 @@ app.get("/profile/stats", verifyJWT, wrap(async (req, res) => {
 }));
 
 /* ---------- Errors ---------- */
-app.use((_req, res) => res.status(404).json({ message: "Route not found." }));
-app.use((err, _req, res, _next) => {
-  console.error(err);
-  res.status(500).json({ message: "Something went wrong on the server." });
-});
+
 
 if (!process.env.VERCEL) app.listen(PORT, () => console.log(`Sohay API running on http://localhost:${PORT}`));
 export default app;
