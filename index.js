@@ -78,9 +78,9 @@ const JWKS = createRemoteJWKSet(new URL(`${BETTER_AUTH_URL}/api/auth/jwks`));
 async function verifyJWT(req, res, next) {
   try {
     const header = req.headers.authorization ?? "";
-    const token = header.startsWith("Bearer ") ? header.slice(7) : null;
+    const token = header.split(" ")[1]
     if (!token) return res.status(401).json({ message: "Sign in to continue." });
-    const { payload } = await jwtVerify(token, JWKS, { issuer: BETTER_AUTH_URL, audience: BETTER_AUTH_URL });
+    const { payload } = await jwtVerify(token, JWKS);
 
     console.log(payload)
 
