@@ -81,6 +81,9 @@ async function verifyJWT(req, res, next) {
     const token = header.startsWith("Bearer ") ? header.slice(7) : null;
     if (!token) return res.status(401).json({ message: "Sign in to continue." });
     const { payload } = await jwtVerify(token, JWKS, { issuer: BETTER_AUTH_URL, audience: BETTER_AUTH_URL });
+
+    console.log(payload)
+
     if (!payload.email) return res.status(401).json({ message: "Invalid token." });
     req.user = { id: payload.sub, email: payload.email, name: payload.name ?? "", image: payload.image ?? "" };
     next();
