@@ -227,4 +227,5 @@ app.use((err, _req, res, _next) => {
 });
 
 if (!process.env.VERCEL) app.listen(PORT, () => console.log(`Sohay API running on http://localhost:${PORT}`));
+
 export default app;
